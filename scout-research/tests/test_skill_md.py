@@ -370,6 +370,7 @@ def test_forbids_sending_again_after_a_server_error(section: dict[str, str]) -> 
     assert sentence_with(
         section["Exit Codes"], "5xx", "may still have accepted", "do not re-send unless the user"
     )
+    assert sentence_with(section["Exit Codes"], "any other status", "Scout did not accept")
     assert sentence_with(section["Safety Rules"], "Never re-send on your own", "5xx")
 
 

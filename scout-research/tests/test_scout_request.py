@@ -652,7 +652,8 @@ def test_other_status_exits_6_names_the_status_after_exactly_one_request(
 
 
 @pytest.mark.parametrize(
-    ("status", "may_have_been_accepted"), [(404, False), (429, False), (500, True), (504, True)]
+    ("status", "may_have_been_accepted"),
+    [(status, status >= 500) for status in (301, 302, 400, 404, 429, 500, 502, 503, 504)],
 )
 def test_only_a_server_error_warns_that_scout_may_have_accepted_the_request(
     status: int, may_have_been_accepted: bool, configured: Any, run: Callable[..., Any]
@@ -662,6 +663,7 @@ def test_only_a_server_error_warns_that_scout_may_have_accepted_the_request(
     result = run("--topic", "anything")
 
     assert result.code == 6
+    assert result.out == ""
     assert_one_line(result.err)
     assert ("may still have accepted" in result.err) is may_have_been_accepted
     assert ("do not send it again unless the user says so" in result.err) is may_have_been_accepted

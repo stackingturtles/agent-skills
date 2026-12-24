@@ -73,7 +73,7 @@ The script sends the request at most once. Errors are one line on standard error
 | 7 | Not delivered: could not connect, after one retry | Report it. Trying again later is safe. |
 | 8 | Outcome unknown: sent, but no response arrived | Look for the brief. Do not re-send. |
 
-After a 5xx status Scout may still have accepted the request, so do not re-send unless the user says so.
+After a 5xx status Scout may still have accepted the request, so do not re-send unless the user says so. After exit code 6 with any other status, Scout did not accept the request.
 
 After exit code 8 Scout may already be researching. The script still printed the tag, so run the same lookup with the printed tag and do not re-send.
 
