@@ -89,7 +89,11 @@ Use your Slack tools to read the channel's history. The steps name the claude.ai
 
 ### Waiting
 
-Take the first look 3 minutes after sending, then look again every 60 seconds, and stop 15 minutes after sending. These numbers rest on one observed run, in which the brief arrived about 5 minutes after sending.
+After sending, tell the user that a brief usually takes 5 to 20 minutes and that broad requests take longest. No brief yet does not mean the request failed.
+
+Take the first look 3 minutes after sending, then look again every 60 seconds until 10 minutes after sending, then every 2 minutes, and stop 30 minutes after sending. These numbers rest on three observed runs, which took about 5, 15 and 20 minutes, the two longer ones for a broad request.
+
+If the user asks you to re-send an accepted request before the 30 minutes are up, first tell them that the first request is probably still running and that a second one would be a duplicate run. Re-send only if the user still wants it.
 
 When the limit is reached, report the reference tag, the send time, and that no brief was found yet. Do not send the same request again unless the user says so.
 

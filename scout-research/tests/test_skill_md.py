@@ -302,18 +302,47 @@ def test_states_that_search_leaves_out_bot_messages_by_default(section: dict[str
     )
 
 
-def test_gives_the_waiting_schedule_from_the_observed_run(
+def test_gives_the_waiting_schedule_from_the_observed_runs(
     section: dict[str, str], text: str
 ) -> None:
     find = section["Find The Brief"]
     assert sentence_with(
         find,
         "first look 3 minutes after sending",
-        "every 60 seconds",
-        "stop 15 minutes after sending",
+        "every 60 seconds until 10 minutes after sending",
+        "then every 2 minutes",
+        "stop 30 minutes after sending",
     )
-    assert sentence_with(find, "These numbers rest on one observed run", "about 5 minutes")
+    assert sentence_with(
+        find,
+        "These numbers rest on three observed runs",
+        "about 5, 15 and 20 minutes",
+        "the two longer ones for a broad request",
+    )
     assert "provisional" not in text
+
+
+def test_tells_the_user_how_long_a_brief_takes(section: dict[str, str]) -> None:
+    find = section["Find The Brief"]
+    assert sentence_with(
+        find,
+        "After sending, tell the user",
+        "usually takes 5 to 20 minutes",
+        "broad requests take longest",
+    )
+    assert sentence_with(find, "No brief yet does not mean the request failed")
+
+
+def test_warns_of_a_duplicate_run_before_an_early_resend(section: dict[str, str]) -> None:
+    find = section["Find The Brief"]
+    assert sentence_with(
+        find,
+        "If the user asks you to re-send an accepted request before the 30 minutes are up",
+        "first tell them",
+        "the first request is probably still running",
+        "a second one would be a duplicate run",
+    )
+    assert sentence_with(find, "Re-send only if the user still wants it")
 
 
 def test_tells_the_agent_to_match_on_the_tag_never_on_the_author(section: dict[str, str]) -> None:
