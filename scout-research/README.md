@@ -8,7 +8,7 @@ Your coding agent sends a single authenticated `POST` to Scout's webhook with a 
 
 ## 1. Create your Scout bot
 
-Connect your Slack workspace in Grok Bot first, then paste this prompt into **BotMaker** (or your main Grok Bot), replacing `<your-slack-workspace>` and `#<your-research-channel>`:
+Connect your Slack workspace in Grok Bot first, then paste this prompt into **[dr. Eggbot](https://grok.com/marketplace/bots/dr-eggbot-v2)** (or your main Grok Bot), replacing `<your-slack-workspace>` and `#<your-research-channel>`:
 
 > Create a research bot called **Scout · X & Reddit Researcher**.
 >
