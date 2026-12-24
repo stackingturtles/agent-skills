@@ -151,6 +151,6 @@ Implementation map: `tools/crap/crap_tool/` — `scoring.py` (formula and gate),
 | `send-request.md` | Sending one request and every exit code | Offline journeys exercised in Coding |
 | `readiness-check.md` | `--check`, the profile refusal, the real-Keychain readiness check | Exercised in Coding |
 | `publication-safety.md` | No secret in output or in the repository | Exercised in Coding |
-| `find-brief.md` | The live request and reading the brief in Slack | **Not run.** Needs the user's authorization for exactly one live request |
+| `find-brief.md` | The live request and reading the brief in Slack | Run once on 2026-12-24 with the user's authorization; observations are in the file. Each further run needs a new authorization |
 
 Created in Coding for the `scout-research` increment with the process's `create-verification-skill` skill; later increments keep it current with `maintain-verification-skill`. It describes how to verify behaviour from the approved requirements, states what it does and does not cover, and grants no installation, deployment or live-request authority.

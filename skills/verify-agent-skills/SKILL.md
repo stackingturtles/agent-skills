@@ -106,6 +106,6 @@ Record of the creation run (Coding stage, `scout-research` increment). A later r
 | Offline sender journeys in `send-request.md` | Driven through `run_with_stub.py`; all matched |
 | Readiness journeys in `readiness-check.md`, including the real-Keychain check | Driven; all matched |
 | `publication-safety.md` | Driven; clean |
-| Live journey in `find-brief.md` | **Not run.** Blocked on the user's authorization for one live request. The Slack-reading half of the skill is unverified |
+| Live journey in `find-brief.md` | Run once by the parent session on 2026-12-24, after the creation run, with the user's authorization. The brief was found by its tag, by the parent and by a sub-agent. `find-brief.md` records what was seen. Running it again needs a new authorization |
 | Installing the skill and running it from the installed location | Not mapped. Outside the increment; needs its own authorization |
-| A real HTTPS connection | Only the live journey exercises TLS. Offline journeys use loopback HTTP |
+| A real HTTPS connection | Exercised only by the one live request. Offline journeys use loopback HTTP |

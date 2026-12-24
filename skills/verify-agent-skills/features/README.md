@@ -37,7 +37,7 @@ Each feature file has an H1 title, one paragraph describing what the user sees, 
 - [Send a research request](./send-request.md) covers the request body, the reference tag, every exit code, the retry rule and the profile refusal. Offline.
 - [Readiness check](./readiness-check.md) covers `--check` in every state, including the real Keychain on a configured machine.
 - [Publication safety](./publication-safety.md) covers secrets staying out of the program's output and out of the public repository.
-- [Find the brief in Slack](./find-brief.md) covers the one live request and reading Scout's brief. Needs authorization; not yet run.
+- [Find the brief in Slack](./find-brief.md) covers one live request and reading Scout's brief. Every run needs the user's authorization. Observed once, on 2026-12-24; the file records what was seen.
 
 ## Unmapped scope
 

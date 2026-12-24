@@ -323,6 +323,58 @@ def test_request_is_delivered_to_a_localhost_url(
     assert [request.path for request in stub.requests] == [f"{stub.path}?key=value"]
 
 
+@pytest.mark.parametrize(
+    ("url", "target"),
+    [
+        ("http://[::1]/fake-hook", ("::1", 80)),
+        ("https://[::1]/fake-hook", ("::1", 443)),
+        ("http://[::1]:8080/fake-hook", ("::1", 8080)),
+        ("http://localhost/fake-hook", ("localhost", 80)),
+        ("https://scout.invalid/fake-hook", ("scout.invalid", 443)),
+    ],
+)
+def test_url_without_a_port_connects_to_the_scheme_default_port(
+    url: str,
+    target: tuple[str, int],
+    run: Callable[..., Any],
+    fake_token: str,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    targets: list[Any] = []
+
+    def refuse(address: Any, *rest: Any, **options: Any) -> None:
+        targets.append(address)
+        raise ConnectionRefusedError("refused")
+
+    monkeypatch.setattr(socket, "create_connection", refuse)
+    monkeypatch.setenv("SCOUT_WEBHOOK_URL", url)
+    monkeypatch.setenv("SCOUT_WEBHOOK_TOKEN", fake_token)
+
+    result = run("--topic", "anything")
+
+    assert result.code == 7
+    assert targets == [target, target]
+
+
+@pytest.mark.parametrize("url", ["http://127.0.0.1:0/fake-hook", "https://example.invalid:0/hook"])
+def test_url_with_port_zero_exits_3_and_sends_nothing(
+    url: str,
+    run: Callable[..., Any],
+    fake_token: str,
+    network_guard: Any,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("SCOUT_WEBHOOK_URL", url)
+    monkeypatch.setenv("SCOUT_WEBHOOK_TOKEN", fake_token)
+
+    result = run("--topic", "anything")
+
+    assert result.code == 3
+    assert result.out == ""
+    assert_one_line(result.err)
+    assert network_guard.connection_attempts == []
+
+
 @pytest.mark.parametrize("url", ["https://", "https:///fake-hook", "http://:8080/fake-hook"])
 def test_url_without_a_host_exits_3_and_sends_nothing(
     url: str,
@@ -597,6 +649,24 @@ def test_other_status_exits_6_names_the_status_after_exactly_one_request(
     assert str(status) in result.err
     assert len(configured.requests) == 1
     assert sandbox.waits == []
+
+
+@pytest.mark.parametrize(
+    ("status", "may_have_been_accepted"), [(404, False), (429, False), (500, True), (504, True)]
+)
+def test_only_a_server_error_warns_that_scout_may_have_accepted_the_request(
+    status: int, may_have_been_accepted: bool, configured: Any, run: Callable[..., Any]
+) -> None:
+    configured.status = status
+
+    result = run("--topic", "anything")
+
+    assert result.code == 6
+    assert_one_line(result.err)
+    assert ("may still have accepted" in result.err) is may_have_been_accepted
+    assert ("do not send it again unless the user says so" in result.err) is may_have_been_accepted
+    assert ("did not accept" in result.err) is not may_have_been_accepted
+    assert len(configured.requests) == 1
 
 
 @pytest.mark.parametrize("status", [301, 302])

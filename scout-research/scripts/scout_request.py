@@ -204,6 +204,8 @@ def _parse_endpoint(url: str) -> _Endpoint | None:
     secure = parts.scheme == "https"
     if not host or not (secure or (parts.scheme == "http" and host in LOOPBACK_HOSTS)):
         return None
+    if port == 0:
+        return None
     target = parts.path or "/"
     if parts.query:
         target = f"{target}?{parts.query}"
@@ -257,11 +259,14 @@ def _build_body(topic: str, context: str | None, focus: str | None, tag: str) ->
 def _connect(endpoint: _Endpoint) -> http.client.HTTPConnection:
     """Open the connection, trying twice. Nothing has been sent while this fails."""
     connection_type = http.client.HTTPSConnection if endpoint.secure else http.client.HTTPConnection
+    # The port is always passed: given only a host, http.client looks for a port after the
+    # last colon, which splits an IPv6 address such as ::1.
+    port = endpoint.port or connection_type.default_port
     error_name = ""
     for attempt in range(CONNECT_ATTEMPTS):
         if attempt:
             _sleep(RETRY_WAIT_SECONDS)
-        connection = connection_type(endpoint.host, endpoint.port, timeout=RESPONSE_TIMEOUT_SECONDS)
+        connection = connection_type(endpoint.host, port, timeout=RESPONSE_TIMEOUT_SECONDS)
         try:
             connection.connect()
         except OSError as error:
@@ -300,6 +305,13 @@ def _report(tag: str, status: int | None, sent_at_epoch: int) -> int:
             EXIT_AUTH_REJECTED,
             f"Authentication rejected (HTTP {status}): ask the user to check or rotate "
             "the webhook token.",
+        )
+    if status is not None and status >= 500:
+        # A gateway can answer with an error after Scout has already taken the request.
+        return _fail(
+            EXIT_UNEXPECTED_STATUS,
+            f"Server error (HTTP {status}): Scout may still have accepted the request; "
+            "do not send it again unless the user says so.",
         )
     if status is not None and not 200 <= status < 300:
         return _fail(
