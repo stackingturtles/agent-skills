@@ -1,0 +1,7 @@
+# Profile for the fixture project used by the collector's own tests.
+schema = 1
+name = "fixture-profile"
+component = "sample"
+language = "python"
+sources = ["src/*.py"]
+tests = ["tests"]

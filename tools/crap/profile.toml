@@ -1,0 +1,15 @@
+# CRAP measurement profile for this repository. AGENTS.md documents the policy.
+#
+# The gate itself is not configurable here: every function must score strictly
+# below 30 (exactly 30 fails), with no exclusions and no baseline ratchet.
+schema = 1
+name = "python-coveragepy-branch-v1"
+component = "scout-research"
+language = "python"
+
+# Production measurement scope. Every function in these files is scored,
+# including functions in files that no test imports.
+sources = ["scout-research/scripts/*.py"]
+
+# The one complete offline test run that supplies coverage.
+tests = ["scout-research/tests"]

@@ -1,0 +1,18 @@
+# Project-local Python environment (created by `make setup`)
+.venv/
+
+# Python and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Coverage data and CRAP run directories (coverage/crap-run-*)
+.coverage
+.coverage.*
+coverage/
+htmlcov/
+
+# Scratch output of Make targets (for example the dependency-audit export)
+build/

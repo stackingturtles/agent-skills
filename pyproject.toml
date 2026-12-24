@@ -1,0 +1,53 @@
+# Development tooling for this repository. Nothing here is a runtime dependency
+# of any published skill: skill scripts use the Python standard library only.
+[project]
+name = "agent-skills-dev"
+version = "0"
+description = "Development-only tooling for the agent-skills repository (not a distributable package)."
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "coverage==7.18.0",
+    "ruff==0.17.8",
+    "mypy==2.5.0",
+    "bandit==1.9.4",
+    "pip-audit==2.10.1",
+    "radon==6.0.1",
+]
+
+[tool.uv]
+package = false
+required-version = ">=0.7.3"
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
+# Makes skill scripts and the CRAP tooling importable in tests without
+# sys.path edits. Add a skill's scripts/ directory here when it gains code.
+pythonpath = ["tools/crap", "scout-research/scripts"]
+xfail_strict = true
+
+[tool.ruff]
+line-length = 100
+# Skill scripts must run on the oldest interpreter an agent may have (3.10).
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unreachable = true
+strict_equality = true
+pretty = false
+
+[[tool.mypy.overrides]]
+# radon ships no type information.
+module = ["radon", "radon.*"]
+ignore_missing_imports = true

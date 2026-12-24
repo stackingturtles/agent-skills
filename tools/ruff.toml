@@ -1,0 +1,4 @@
+# Tooling runs only in the pinned development environment (Python 3.12).
+# Skill scripts keep the repository default (Python 3.10) from pyproject.toml.
+extend = "../pyproject.toml"
+target-version = "py312"
